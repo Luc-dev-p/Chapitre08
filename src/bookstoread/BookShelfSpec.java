@@ -6,8 +6,10 @@ import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import java.time.Month;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 
+import static java.util.Arrays.asList;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BookShelfSpec {
@@ -27,7 +29,6 @@ public class BookShelfSpec {
         mythicalManMonth = new Book("The Mythical Man-Month",
                 "Frederick Phillips Brooks",
                 LocalDate.of(1975, Month.JANUARY, 1));
-
         shelf = new BookShelf();
     }
 
@@ -66,24 +67,25 @@ public class BookShelfSpec {
     @Test
     void bookshelfArrangedByBookTitle() {
         shelf.add(effectiveJava, codeComplete, mythicalManMonth);
-
         List<Book> arrangedBooks = shelf.arrange();
-
-        List<Book> expectedOrder = Arrays.asList(codeComplete, effectiveJava, mythicalManMonth);
-
+        List<Book> expectedOrder = asList(codeComplete, effectiveJava, mythicalManMonth);
         assertEquals(expectedOrder, arrangedBooks, () -> "Books should be arranged lexicographically by title");
     }
 
     @Test
     void booksInBookShelfAreInInsertionOrderAfterCallingArrange() {
         shelf.add(effectiveJava, codeComplete, mythicalManMonth);
-
         shelf.arrange();
-
         List<Book> books = shelf.books();
-
-        List<Book> expectedInsertionOrder = Arrays.asList(effectiveJava, codeComplete, mythicalManMonth);
-
+        List<Book> expectedInsertionOrder = asList(effectiveJava, codeComplete, mythicalManMonth);
         assertEquals(expectedInsertionOrder, books, () -> "Books in bookshelf are in insertion order");
     }
+
+    @Test
+    void bookshelfArrangedByUserProvidedCriteria() {
+        shelf.add(effectiveJava, codeComplete, mythicalManMonth);
+        List<Book> books = shelf.arrange(Comparator.<Book>naturalOrder().reversed());
+        assertEquals(asList(mythicalManMonth, effectiveJava, codeComplete), books, () -> "Books in a bookshelf are arranged in descending order of book title");
+    }
+
 }
