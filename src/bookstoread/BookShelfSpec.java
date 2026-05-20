@@ -2,22 +2,21 @@ package bookstoread;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BookShelfSpec {
-
+    BookShelf shelf = new BookShelf();
     @Test
     public void shelfEmptyWhenNoBookAdded() throws Exception {
-        BookShelf shelf = new BookShelf();
         List<String> books = shelf.books();
         assertTrue(books.isEmpty(), () -> "BookShelf should be empty.");
     }
 
     @Test
     void bookshelfContainsTwoBooksWhenTwoBooksAdded() {
-        BookShelf shelf = new BookShelf();
         shelf.add("Effective Java");
         shelf.add("Code Complete");
         List<String> books = shelf.books();
@@ -26,7 +25,6 @@ public class BookShelfSpec {
 
     @Test
     public void emptyBookShelfWhenAddIsCalledWithoutBooks() {
-        BookShelf shelf = new BookShelf();
         shelf.add();
         List<String> books = shelf.books();
         assertTrue(books.isEmpty(), () -> "BookShelf should be empty.");
@@ -34,7 +32,6 @@ public class BookShelfSpec {
 
     @Test
     void booksReturnedFromBookShelfIsImmutableForClient() {
-        BookShelf shelf = new BookShelf();
         shelf.add("Effective Java", "Code Complete");
         List<String> books = shelf.books();
         try {
@@ -43,5 +40,11 @@ public class BookShelfSpec {
         } catch (Exception e) {
             assertInstanceOf(UnsupportedOperationException.class, e, () -> "Should throw UnsupportedOperationException.");
         }
+    }
+    @Test
+    void bookshelfArrangedByBookTitle() {
+        shelf.add("Effective Java", "Code Complete","The Mythical Man-Month" );
+        List<String> books = shelf.arrange();
+        assertEquals(Arrays.asList("Code Complete", "Effective Java", "The Mythical Man-Month"), books, () -> "Books in a bookshelf should be arranged lexicographically by book title");
     }
 }
