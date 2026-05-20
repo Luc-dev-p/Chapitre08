@@ -7,12 +7,14 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BookShelfSpec {
+
     @Test
     public void shelfEmptyWhenNoBookAdded() throws Exception {
         BookShelf shelf = new BookShelf();
         List<String> books = shelf.books();
         assertTrue(books.isEmpty(), () -> "BookShelf should be empty.");
     }
+
     @Test
     void bookshelfContainsTwoBooksWhenTwoBooksAdded() {
         BookShelf shelf = new BookShelf();
@@ -21,6 +23,7 @@ public class BookShelfSpec {
         List<String> books = shelf.books();
         assertEquals(2, books.size(), () -> "BookShelf should have two books.");
     }
+
     @Test
     public void emptyBookShelfWhenAddIsCalledWithoutBooks() {
         BookShelf shelf = new BookShelf();
@@ -28,6 +31,7 @@ public class BookShelfSpec {
         List<String> books = shelf.books();
         assertTrue(books.isEmpty(), () -> "BookShelf should be empty.");
     }
+
     @Test
     void booksReturnedFromBookShelfIsImmutableForClient() {
         BookShelf shelf = new BookShelf();
@@ -35,9 +39,9 @@ public class BookShelfSpec {
         List<String> books = shelf.books();
         try {
             books.add("The Mythical Man-Month");
-            fail(() -> "Should not be able to add book to books");
+            fail("Should not be able to add book to books");
         } catch (Exception e) {
-            assertTrue(e instanceof UnsupportedOperationException, () -> "Should throw UnsupportedOperationException.");
+            assertInstanceOf(UnsupportedOperationException.class, e, () -> "Should throw UnsupportedOperationException.");
         }
     }
 }
