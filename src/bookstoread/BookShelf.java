@@ -11,7 +11,6 @@ public class BookShelf {
         return Collections.unmodifiableList(books);
     }
 
-
     public void add(Book... booksToAdd) {
         if (booksToAdd != null) {
             books.addAll(Arrays.asList(booksToAdd));

@@ -39,7 +39,6 @@ public class Book implements Comparable<Book> {
                 Objects.equals(author, book.author) &&
                 Objects.equals(publishedOn, book.publishedOn);
     }
-
     @Override
     public int hashCode() {
         return Objects.hash(title, author, publishedOn);
