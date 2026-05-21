@@ -47,6 +47,10 @@ public class Book implements Comparable<Book> {
 
     @Override
     public String toString() {
-        return title + " by " + author;
+        return "Book{" +
+                "title='" + title + '\'' +
+                ", author='" + author + '\'' +
+                ", publishedOn=" + publishedOn +
+                '}';
     }
 }
